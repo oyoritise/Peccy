@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeSL - Shop</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0B0F0D;
+      color: #E8EDE9;
+      font-family: 'Inter', Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      border-bottom: 1px solid #1E3328;
+    }
+
+    .nav-logo {
+      font-family: 'Space Grotesk', Arial, sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #00E89C;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #9CA89E;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #00E89C;
+    }
+
+    .nav-signin {
+      background: #00E89C;
+      color: #0B0F0D;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 24px;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .nav-signin:hover {
+      background: #00cc88;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      padding: 80px 60px 60px;
+    }
+
+    .eyebrow {
+      font-family: 'Space Grotesk', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #00E89C;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', Arial, sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #F5F7F5;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #9CA89E;
+      max-width: 500px;
+      line-height: 1.5;
+    }
+
+    /* ===== FILTER TABS ===== */
+    .filters {
+      display: flex;
+      gap: 12px;
+      padding: 0 60px;
+      margin-bottom: 48px;
+    }
+
+    .filter-btn {
+      padding: 10px 24px;
+      border-radius: 24px;
+      border: 1px solid #1E3328;
+      background: transparent;
+      color: #9CA89E;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: #00E89C;
+      color: #E8EDE9;
+    }
+
+    .filter-btn.active {
+      background: #00E89C;
+      color: #0B0F0D;
+      border-color: #00E89C;
+    }
+
+    /* ===== RECOMMENDED SECTION ===== */
+    .section-title {
+      font-family: 'Space Grotesk', Arial, sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #F5F7F5;
+      padding: 0 60px;
+      margin-bottom: 32px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      padding: 0 60px;
+      margin-bottom: 80px;
+    }
+
+    .product-card {
+      background: #141E18;
+      border: 1px solid #1E3328;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .product-card:hover {
+      border-color: #00E89C;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 200px;
+      background: #1A2A1F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5E6E62;
+      font-size: 14px;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-info h3 {
+      font-family: 'Space Grotesk', Arial, sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #F5F7F5;
+      margin-bottom: 4px;
+    }
+
+    .product-price {
+      font-size: 14px;
+      color: #9CA89E;
+      margin-bottom: 16px;
+    }
+
+    .btn-add {
+      display: inline-block;
+      padding: 10px 20px;
+      border: 1px solid #00E89C;
+      border-radius: 8px;
+      background: transparent;
+      color: #00E89C;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-add:hover {
+      background: #00E89C;
+      color: #0B0F0D;
+    }
+
+    /* ===== VIP PASSES SECTION ===== */
+    .vip-section {
+      margin: 0 60px 80px;
+      background: #141E18;
+      border: 1px solid #1E3328;
+      border-radius: 20px;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .vip-content {
+      flex: 1;
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .vip-content .eyebrow {
+      margin-bottom: 12px;
+    }
+
+    .vip-content h2 {
+      font-family: 'Space Grotesk', Arial, sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #F5F7F5;
+      margin-bottom: 12px;
+    }
+
+    .vip-content p {
+      font-size: 16px;
+      color: #9CA89E;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 12px 28px;
+      background: #00E89C;
+      color: #0B0F0D;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      width: fit-content;
+    }
+
+    .btn-primary:hover {
+      background: #00cc88;
+    }
+
+    .vip-image {
+      flex: 1;
+      background: #1A2A1F;
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5E6E62;
+      font-size: 14px;
+    }
+
+    /* ===== SPONSOR BANNER ===== */
+    .sponsor-banner {
+      margin: 0 60px 60px;
+      padding: 32px 48px;
+      background: linear-gradient(135deg, #0A2E1E 0%, #141E18 100%);
+      border: 1px solid #1E3328;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sponsor-banner p {
+      font-size: 16px;
+      color: #BDC7BF;
+      max-width: 600px;
+      line-height: 1.5;
+    }
+
+    .sponsor-banner p b {
+      color: #00E89C;
+    }
+
+    .btn-outline {
+      padding: 12px 28px;
+      border: 1px solid #00E89C;
+      border-radius: 8px;
+      background: transparent;
+      color: #00E89C;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover {
+      background: #00E89C;
+      color: #0B0F0D;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 32px 60px;
+      border-top: 1px solid #1E3328;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-left {
+      font-size: 13px;
+      color: #5E6E62;
+    }
+
+    .footer-left span {
+      color: #00E89C;
+      font-weight: 600;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: #5E6E62;
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: #E8EDE9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-logo">NeSL</div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Live FPS</a></li>
+      <li><a href="#">Football</a></li>
+      <li><a href="#">Train</a></li>
+      <li><a href="#" class="active">Shop</a></li>
+    </ul>
+    <button class="nav-signin">Sign in</button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <p class="eyebrow">Marketplace</p>
+    <h1>Gear up for match day</h1>
+    <p>Merchandise, collectibles and VIP passes, recommended from the teams and players you follow.</p>
+  </section>
+
+  <!-- Filter tabs -->
+  <div class="filters">
+    <button class="filter-btn active">All</button>
+    <button class="filter-btn">Jerseys</button>
+    <button class="filter-btn">Collectibles</button>
+    <button class="filter-btn">VIP passes</button>
+  </div>
+
+  <!-- Recommended products -->
+  <h2 class="section-title">Recommended for you</h2>
+  <div class="product-grid">
+
+    <div class="product-card">
+      <div class="product-img">Product photo</div>
+      <div class="product-info">
+        <h3>Vanta Five jersey</h3>
+        <p class="product-price">[PRICE]</p>
+        <button class="btn-add">Add to basket</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">Product photo</div>
+      <div class="product-info">
+        <h3>Northgate hoodie</h3>
+        <p class="product-price">[PRICE]</p>
+        <button class="btn-add">Add to basket</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">Product photo</div>
+      <div class="product-info">
+        <h3>Signed player card</h3>
+        <p class="product-price">[PRICE]</p>
+        <button class="btn-add">Add to basket</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">Product photo</div>
+      <div class="product-info">
+        <h3>Metro FC scarf</h3>
+        <p class="product-price">[PRICE]</p>
+        <button class="btn-add">Add to basket</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- VIP Passes -->
+  <div class="vip-section">
+    <div class="vip-content">
+      <p class="eyebrow">VIP Passes</p>
+      <h2>Be in the room for the final</h2>
+      <p>Priority entry, meet-and-greets and behind-the-scenes access.</p>
+      <button class="btn-primary">View VIP passes</button>
+    </div>
+    <div class="vip-image">Arena photo</div>
+  </div>
+
+  <!-- Sponsor banner -->
+  <div class="sponsor-banner">
+    <p>Sponsors and partners: reach engaged <b>FPS</b> and <b>football eSports audiences</b>, guided by real viewing insights.</p>
+    <button class="btn-outline">Partner with NeSL</button>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-left"><span>NeSL</span> &middot; National eSports League, in collaboration with Google</div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>
