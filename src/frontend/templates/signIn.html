@@ -180,12 +180,20 @@
       background: #1A2A1F;
       border: 1px solid #1E3328;
       border-radius: 16px;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #5E6E62;
       font-size: 14px;
       margin-bottom: 24px;
+    }
+
+    .arena-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .perks {
@@ -319,7 +327,9 @@
     <div class="signin-left">
       <p class="eyebrow">National eSports League</p>
       <h1>Welcome back</h1>
-      <div class="arena-image">Arena photo</div>
+      <div class="arena-image">
+        <img src="../../../images/Arena.jpg" alt="Esports arena">
+      </div>
       <ul class="perks">
         <li>Pick up your followed players and replays</li>
         <li>Get live match alerts for your teams</li>
