@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeSL - Sign in</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;500;600&display=swap">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0B0F0D;
+      color: #E8EDE9;
+      font-family: 'Inter', Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      border-bottom: 1px solid #1E3328;
+    }
+
+    .nav-logo {
+      font-family: 'Space Grotesk', Arial, sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #00E89C;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #9CA89E;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #00E89C;
+    }
+
+    .nav-signin {
+      background: #00E89C;
+      color: #0B0F0D;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 24px;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .nav-signin:hover {
+      background: #00cc88;
+    }
+
+    .eyebrow {
+      font-family: 'Space Grotesk', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #00E89C;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 12px 28px;
+      background: #00E89C;
+      color: #0B0F0D;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      width: fit-content;
+    }
+
+    .btn-primary:hover {
+      background: #00cc88;
+    }
+
+    .btn-outline {
+      padding: 12px 28px;
+      border: 1px solid #00E89C;
+      border-radius: 8px;
+      background: transparent;
+      color: #00E89C;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover {
+      background: #00E89C;
+      color: #0B0F0D;
+    }
+
+    footer {
+      padding: 32px 60px;
+      border-top: 1px solid #1E3328;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-left {
+      font-size: 13px;
+      color: #5E6E62;
+    }
+
+    .footer-left span {
+      color: #00E89C;
+      font-weight: 600;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: #5E6E62;
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: #E8EDE9;
+    }
+
+    /* ===== SIGN IN PAGE ONLY ===== */
+    .signin-section {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 60px;
+      padding: 80px 60px;
+      background: linear-gradient(180deg, #0F3A27 0%, #0B0F0D 100%);
+    }
+
+    .signin-left {
+      flex: 1;
+    }
+
+    .signin-left h1 {
+      font-family: 'Space Grotesk', Arial, sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #F5F7F5;
+      margin-bottom: 24px;
+    }
+
+    .arena-image {
+      width: 100%;
+      height: 280px;
+      background: #1A2A1F;
+      border: 1px solid #1E3328;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5E6E62;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .perks {
+      list-style: none;
+    }
+
+    .perks li {
+      font-size: 15px;
+      color: #9CA89E;
+      margin-bottom: 10px;
+    }
+
+    .signin-card {
+      width: 440px;
+      background: #141E18;
+      border: 1px solid #1E3328;
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .signin-card h2 {
+      font-family: 'Space Grotesk', Arial, sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #F5F7F5;
+      margin-bottom: 24px;
+    }
+
+    .btn-google {
+      width: 100%;
+    }
+
+    .divider {
+      text-align: center;
+      font-size: 13px;
+      color: #9CA89E;
+      margin: 16px 0 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #F5F7F5;
+      margin-bottom: 8px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      background: #0B0F0D;
+      border: 1px solid #1E3328;
+      border-radius: 8px;
+      color: #E8EDE9;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input::placeholder {
+      color: #5E6E62;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #00E89C;
+    }
+
+    .form-options {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #BDC7BF;
+    }
+
+    .remember input {
+      accent-color: #00E89C;
+      width: 16px;
+      height: 16px;
+    }
+
+    .signin-card a {
+      color: #00E89C;
+      text-decoration: underline;
+    }
+
+    .signin-card a:hover {
+      color: #00cc88;
+    }
+
+    .btn-submit {
+      width: 100%;
+    }
+
+    .create-account {
+      text-align: center;
+      font-size: 14px;
+      color: #9CA89E;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">NeSL</div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Live FPS</a></li>
+      <li><a href="#">Football</a></li>
+      <li><a href="train.html">Train</a></li>
+      <li><a href="shop.html">Shop</a></li>
+    </ul>
+    <button class="nav-signin">Sign in</button>
+  </nav>
+
+  <section class="signin-section">
+
+    <div class="signin-left">
+      <p class="eyebrow">National eSports League</p>
+      <h1>Welcome back</h1>
+      <div class="arena-image">Arena photo</div>
+      <ul class="perks">
+        <li>Pick up your followed players and replays</li>
+        <li>Get live match alerts for your teams</li>
+      </ul>
+    </div>
+
+    <div class="signin-card">
+      <h2>Sign in</h2>
+
+      <button class="btn-outline btn-google" type="button">Continue with Google</button>
+      <p class="divider">or use your email</p>
+
+      <form>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Your password" required>
+        </div>
+
+        <div class="form-options">
+          <label class="remember">
+            <input type="checkbox" name="remember">
+            Keep me signed in
+          </label>
+          <a href="#">Forgot password?</a>
+        </div>
+
+        <button class="btn-primary btn-submit" type="submit">Sign in</button>
+      </form>
+
+      <p class="create-account">New to NeSL? <a href="#">Create an account</a></p>
+    </div>
+
+  </section>
+
+  <footer>
+    <div class="footer-left"><span>NeSL</span> &middot; National eSports League, in collaboration with Google</div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>
