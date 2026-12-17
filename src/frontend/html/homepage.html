@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage</title>
+    <link rel="stylesheet" href="css/general.css">
+    <link rel="stylesheet" href="css/homepage.css">
+</head>
+<body>
+    
+    <!-- Header -->
+    <header class="site-header">
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="homepage.html" aria-current="page">Home</a></li>
+                <li><a href="live-fps.html">Live FPS</a></li>
+                <li><a href="football.html">Football</a></li>
+                <li><a href="#train">Train</a></li>
+                <li><a href="#shop">Shop</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <a class="log-in-button" href="signin.html">Log In</a>
+            <a class="sign-up-button" href="signin.html#create-account">Sign Up</a>
+        </div>
+    </header>
+
+    <!-- Content section at the top -->
+    <main>
+        <section class="content-section1">
+            <div class="hero-content">
+                <div class="text">
+                    <p class="eyebrow">NATIONAL ESPORTS LEAGUE</p>
+                    <h1>Every round.<br>Every angle.<br>Made for you.</h1>
+                    <p style="font-size: 30px; padding-top: 20px;">Live AI commentary, real-time match insights and a<br>viewing hub that follows your favourite players, built for<br>eSport fans.</p>
+                </div>
+                <div class="buttons">
+                    <button class="get-started-button" type="button">Build my hub</button>
+                    <button class="explore-games-button" type="button">Explore games</button>
+                </div>
+            </div>
+            <section class="live-match-box" aria-label="Live match">
+                <div class="match-card-header">
+                    <span class="live-indicator">LIVE</span>
+                    <p class="live-match-details">FPS · Grand Final · Map 3 of 3</p>
+                </div>
+                <div class="match-score">
+                    <span class="team-name">Vanta Five</span>
+                    <span class="score-display" id="match-score" aria-label="Score: Vanta Five 1, Northgate 1">1:1</span>
+                    <span class="team-name">Northgate</span>
+                </div>
+                <div class="match-commentary">
+                    <h2>AI COMMENTARY · ROUND 25</h2>
+                    <p>Northgate hold two sites, but Vanta's opening duels are winning them the economy round.</p>
+                </div>
+                <div class="match-actions">
+                    <button type="button">Instant replay</button>
+                    <button type="button">Follow a player</button>
+                </div>
+                <p class="sample-note">Sample data for design purposes</p>
+            </section>
+        </section>
+        <section class="games-section" aria-labelledby="games-title">
+            <div class="games-content">
+                <p class="games-eyebrow">GAMES</p>
+                <h2 id="games-title">Pick your arena</h2>
+                <img class="arena-image" src="photos/arena%20photo.jpg" alt="Aerial view of a football stadium">
+                <div class="league-cards">
+                    <article class="league-card featured-league">
+                        <p class="card-eyebrow">FEATURED</p>
+                        <h3>FPS Championship</h3>
+                        <p>Tactical shooters at the highest level. Round-by-round heatmaps, utility and economy tracking, and player POV highlights.</p>
+                        <button type="button">Watch FPS live</button>
+                    </article>
+                    <article class="league-card football-league">
+                        <p class="card-eyebrow">ALSO ON NESL</p>
+                        <h3>Football eSports League</h3>
+                        <p>Club-based virtual football. Live possession, xG and passing maps, plus fixtures, tables and top-goal reels.</p>
+                        <button type="button">Watch football live</button>
+                    </article>
+                </div>
+                <div class="match-strip">
+                    <p><strong>Metro FC 2 – 1 Harbour United</strong><span>Football · 67'</span></p>
+                    <span class="match-centre-label">Open match centre</span>
+                </div>
+            </div>
+        </section>
+        <section class="dashboard-section" aria-labelledby="dashboard-title">
+            <div class="dashboard-content">
+                <p class="dashboard-eyebrow">MATCH DASHBOARD</p>
+                <h2 id="dashboard-title">Understand the game as it happens</h2>
+                <div class="dashboard-cards">
+                    <article class="dashboard-card">
+                        <h3>Vanta Five vs Northgate</h3>
+                        <div class="dashboard-stat">
+                            <div class="stat-heading"><span>Opening duels won</span><span class="stat-value" data-first-target="58" data-second-target="42">1% / 1%</span></div>
+                            <div class="stat-track" role="meter" aria-label="Opening duels won" aria-valuemin="0" aria-valuemax="100" aria-valuenow="1"><span class="stat-fill" data-target="58" style="width: 1%;"></span></div>
+                        </div>
+                        <div class="dashboard-stat">
+                            <div class="stat-heading"><span>Headshot rate</span><span class="stat-value" data-first-target="47" data-second-target="44">1% / 1%</span></div>
+                            <div class="stat-track" role="meter" aria-label="Headshot rate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="1"><span class="stat-fill" data-target="47" style="width: 1%;"></span></div>
+                        </div>
+                        <div class="dashboard-stat">
+                            <div class="stat-heading"><span>Site control</span><span class="stat-value" data-first-target="40" data-second-target="60">1% / 1%</span></div>
+                            <div class="stat-track" role="meter" aria-label="Site control" aria-valuemin="0" aria-valuemax="100" aria-valuenow="1"><span class="stat-fill" data-target="40" style="width: 1%;"></span></div>
+                        </div>
+                        <div class="dashboard-stat">
+                            <div class="stat-heading"><span>Economy</span><span>Even</span></div>
+                            <div class="stat-track" role="meter" aria-label="Economy" aria-valuemin="0" aria-valuemax="100" aria-valuenow="1"><span class="stat-fill" data-target="50" style="width: 1%;"></span></div>
+                        </div>
+                    </article>
+                    <article class="dashboard-card commentary-card">
+                        <h3>Live AI commentary</h3>
+                        <p class="commentary-line"><strong>R25</strong> · Vanta force a fast B take with three utility pieces.</p>
+                        <p class="commentary-line"><strong>R24</strong> · Northgate's anchor holds off a 3-man push alone.</p>
+                        <p class="commentary-line"><strong>R23</strong> · Eco round pays off: a pistol-only stack steals the site.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="training-section" id="train" aria-labelledby="training-title">
+            <div class="training-content">
+                <article class="consistency-card" aria-label="Aim consistency chart">
+                    <h3>Aim consistency · last 6 matches</h3>
+                    <div class="consistency-chart" role="img" aria-label="Aim consistency across the last six matches">
+                        <span class="consistency-bar bar-one" style="--bar-height: 48%; --bar-order: 0;"></span>
+                        <span class="consistency-bar bar-two" style="--bar-height: 58%; --bar-order: 1;"></span>
+                        <span class="consistency-bar bar-three" style="--bar-height: 54%; --bar-order: 2;"></span>
+                        <span class="consistency-bar bar-four" style="--bar-height: 76%; --bar-order: 3;"></span>
+                        <span class="consistency-bar bar-five" style="--bar-height: 82%; --bar-order: 4;"></span>
+                        <span class="consistency-bar bar-six" style="--bar-height: 94%; --bar-order: 5;"></span>
+                    </div>
+                    <p class="consistency-note">Sample data for design purposes</p>
+                </article>
+                <div class="training-copy">
+                    <p class="training-eyebrow">FOR PLAYERS AND TEAMS</p>
+                    <h2 id="training-title">AI training insights</h2>
+                    <p>Upload past matches and get plain-language reviews: where rounds were lost, which positions to rework, and drills to fix them.</p>
+                    <ul>
+                        <li>Strategy suggestions from past performance</li>
+                        <li>Team dashboards for coaches and analysts</li>
+                    </ul>
+                    <button type="button">Explore training tools</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer-content">
+            <p>NeSL · National eSports League, in collaboration with Google</p>
+            <nav aria-label="Footer navigation">
+                <a href="#privacy">Privacy</a>
+                <span aria-hidden="true">·</span>
+                <a href="#terms">Terms</a>
+                <span aria-hidden="true">·</span>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        const matchScore = document.querySelector("#match-score");
+        let vantaScore = 1;
+        let northgateScore = 1;
+
+        function updateMatchScore() {
+            if (vantaScore < 13) {
+                vantaScore += 1;
+            }
+
+            if (northgateScore < 11) {
+                northgateScore += 1;
+            }
+
+            matchScore.textContent = `${vantaScore}:${northgateScore}`;
+            matchScore.setAttribute("aria-label", `Score: Vanta Five ${vantaScore}, Northgate ${northgateScore}`);
+            matchScore.classList.add("score-updated");
+            window.setTimeout(() => matchScore.classList.remove("score-updated"), 100);
+
+            if (vantaScore === 13 && northgateScore === 11) {
+                window.clearInterval(matchScoreInterval);
+            }
+        }
+
+        const matchScoreInterval = window.setInterval(updateMatchScore, 150);
+
+        const dashboardStats = Array.from(document.querySelectorAll(".dashboard-stat"), (stat) => {
+            const fill = stat.querySelector(".stat-fill");
+            const value = stat.querySelector(".stat-value");
+
+            return {
+                fill,
+                meter: stat.querySelector(".stat-track"),
+                value,
+                firstScore: 1,
+                secondScore: 1,
+                firstTarget: value ? Number(value.dataset.firstTarget) : null,
+                secondTarget: value ? Number(value.dataset.secondTarget) : null,
+                barTarget: Number(fill.dataset.target)
+            };
+        });
+
+        function updateDashboardStats() {
+            let isComplete = true;
+
+            dashboardStats.forEach((stat) => {
+                if (stat.value) {
+                    if (stat.firstScore < stat.firstTarget) {
+                        stat.firstScore += 1;
+                        isComplete = false;
+                    }
+
+                    if (stat.secondScore < stat.secondTarget) {
+                        stat.secondScore += 1;
+                        isComplete = false;
+                    }
+
+                    stat.value.textContent = `${stat.firstScore}% / ${stat.secondScore}%`;
+                    stat.fill.style.width = `${stat.firstScore}%`;
+                    stat.meter.setAttribute("aria-valuenow", String(stat.firstScore));
+                } else if (stat.firstScore < stat.barTarget) {
+                    stat.firstScore += 1;
+                    stat.fill.style.width = `${stat.firstScore}%`;
+                    stat.meter.setAttribute("aria-valuenow", String(stat.firstScore));
+                    isComplete = false;
+                }
+            });
+
+            if (isComplete) {
+                window.clearInterval(dashboardStatsInterval);
+            }
+        }
+
+        let dashboardStatsInterval;
+        const dashboardObserver = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+                dashboardStatsInterval = window.setInterval(updateDashboardStats, 40);
+                dashboardObserver.disconnect();
+            }
+        }, { threshold: 0.15 });
+
+        dashboardObserver.observe(document.querySelector(".dashboard-section"));
+
+        const commentaryCard = document.querySelector(".commentary-card");
+        const commentaryLines = Array.from(commentaryCard.querySelectorAll(".commentary-line"));
+        commentaryCard.classList.add("commentary-pending");
+
+        const commentaryObserver = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+                commentaryLines.forEach((line, index) => {
+                    window.setTimeout(() => line.classList.add("is-visible"), index * 650);
+                });
+                commentaryObserver.disconnect();
+            }
+        }, { threshold: 0.25 });
+
+        commentaryObserver.observe(commentaryCard);
+
+        const trainingSection = document.querySelector(".training-section");
+        const trainingObserver = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+                trainingSection.classList.add("bars-visible");
+                trainingObserver.disconnect();
+            }
+        }, { threshold: 0.2 });
+
+        trainingObserver.observe(trainingSection);
+    </script>
+</body>
+</html>

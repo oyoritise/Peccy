@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football eSports League | NeSL</title>
+    <link rel="stylesheet" href="css/general.css">
+    <link rel="stylesheet" href="css/football.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="live-fps.html">Live FPS</a></li>
+                <li><a href="football.html" aria-current="page">Football</a></li>
+                <li><a href="homepage.html#train">Train</a></li>
+                <li><a href="homepage.html#shop">Shop</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <a class="log-in-button" href="signin.html">Log In</a>
+            <a class="sign-up-button" href="signin.html#create-account">Sign Up</a>
+        </div>
+    </header>
+
+    <main class="football-main">
+        <section class="football-hero">
+            <div class="football-hero-copy">
+                <p class="football-eyebrow">FOOTBALL ESPORTS</p>
+                <h1>Football eSports<br>League</h1>
+                <p>Fixtures, live tables and goal reels from the club-based virtual football league.</p>
+                <a class="football-cta" href="#fixtures">See fixtures</a>
+            </div>
+            <div class="football-pitch" role="img" aria-label="Illustration of a football pitch">
+                <span class="pitch-center-line"></span>
+                <span class="pitch-center-circle"></span>
+                <span class="pitch-center-spot"></span>
+                <span class="pitch-box pitch-box-left"></span>
+                <span class="pitch-box pitch-box-right"></span>
+            </div>
+        </section>
+
+        <section class="football-overview" aria-label="Live match and league table">
+            <article class="football-live-card">
+                <div class="football-card-meta">
+                    <span class="football-live-badge">LIVE · 67'</span>
+                    <span>Matchday 14</span>
+                </div>
+                <div class="football-score-row">
+                    <span>Metro FC</span>
+                    <strong>2 – 1</strong>
+                    <span>Harbour United</span>
+                </div>
+                <div class="football-stat">
+                    <div><span>Possession</span><span>54% / 46%</span></div>
+                    <div class="football-stat-track"><span style="width: 54%;"></span></div>
+                </div>
+                <div class="football-stat">
+                    <div><span>Shots on target</span><span>5 / 3</span></div>
+                    <div class="football-stat-track"><span style="width: 62%;"></span></div>
+                </div>
+                <p class="football-sample-note">Sample data for design purposes</p>
+            </article>
+
+            <article class="league-table-card">
+                <h2>League table</h2>
+                <ol>
+                    <li><span>Metro FC</span><strong>34 pts</strong></li>
+                    <li><span>Harbour United</span><strong>31 pts</strong></li>
+                    <li><span>Eastside Rovers</span><strong>27 pts</strong></li>
+                    <li><span>Kings Park</span><strong>24 pts</strong></li>
+                    <li><span>Valley Town</span><strong>20 pts</strong></li>
+                </ol>
+            </article>
+        </section>
+
+        <section class="football-goals-section" aria-labelledby="goals-title">
+            <div class="football-section-inner">
+                <h2 id="goals-title">Top goals</h2>
+                <div class="football-goals-grid">
+                    <article><div>Goal reel thumbnail</div><h3>Metro FC, 61' volley</h3></article>
+                    <article><div>Goal reel thumbnail</div><h3>Harbour United, free kick</h3></article>
+                    <article><div>Goal reel thumbnail</div><h3>Eastside Rovers, solo run</h3></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="football-fixtures-section" id="fixtures" aria-labelledby="fixtures-title">
+            <div class="football-section-inner">
+                <h2 id="fixtures-title">Upcoming fixtures</h2>
+                <div class="fixture-list">
+                    <div><span>Kings Park vs Valley Town</span><span>Sat · [TIME]</span></div>
+                    <div><span>Eastside Rovers vs Metro FC</span><span>Sun · [TIME]</span></div>
+                    <div><span>Harbour United vs Kings Park</span><span>Next week · [TIME]</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer-content">
+            <p>NeSL · National eSports League, in collaboration with Google</p>
+            <nav aria-label="Footer navigation">
+                <a href="#privacy">Privacy</a><span aria-hidden="true">·</span>
+                <a href="#terms">Terms</a><span aria-hidden="true">·</span>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

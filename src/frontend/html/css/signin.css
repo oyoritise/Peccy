@@ -1,0 +1,176 @@
+.signin-main {
+    min-height: 1000px;
+    box-sizing: border-box;
+    background: linear-gradient(to bottom, #286448, #000000);
+    color: white;
+}
+
+.signin-layout {
+    width: 100%;
+    max-width: 1440px;
+    min-height: 1000px;
+    margin: 0 auto;
+    padding: 48px clamp(24px, 5vw, 64px);
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(340px, 0.9fr);
+    align-items: center;
+    gap: clamp(32px, 7vw, 88px);
+}
+
+.signin-eyebrow {
+    margin: 0 0 10px;
+    color: #5EFDE2;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+}
+
+.signin-welcome h1 {
+    margin: 0 0 18px;
+    font-size: clamp(2.5rem, 5vw, 7.5rem);
+    line-height: 1.1;
+}
+
+.signin-arena-image {
+    display: block;
+    width: 100%;
+    height: 420px;
+    margin-bottom: 20px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.signin-welcome > p:not(.signin-eyebrow) {
+    margin: 12px 0;
+    font-size: 30px;
+}
+
+.signin-card {
+    width: 100%;
+    max-width: 500px;
+    justify-self: end;
+    padding: 36px;
+    box-sizing: border-box;
+    border-radius: 16px;
+    background-color: #303030;
+}
+
+.signin-card h2 {
+    margin: 0 0 26px;
+    font-size: 32px;
+}
+
+.google-signin-button,
+.submit-signin-button {
+    width: 100%;
+    min-height: 54px;
+    border-radius: 50px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.google-signin-button {
+    border: 1px solid #5EFDE2;
+    background: transparent;
+    color: white;
+}
+
+.signin-divider {
+    margin: 16px 0;
+    color: #c3c3c3;
+    text-align: center;
+    font-size: 15px;
+}
+
+.signin-card form > label {
+    display: block;
+    margin: 16px 0 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.signin-card form > input {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border: 1px solid #5EFDE2;
+    border-radius: 10px;
+    background: #000000;
+    color: white;
+    font: inherit;
+}
+
+.signin-options {
+    margin: 16px 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.remember-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.remember-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: #6BFFB8;
+}
+
+.signin-options a,
+.create-account-prompt a {
+    color: #5EFDE2;
+}
+
+.submit-signin-button {
+    border: 0;
+    background: #6BFFB8;
+    color: #000000;
+}
+
+.create-account-prompt {
+    margin: 18px 0 0;
+    color: #c3c3c3;
+    text-align: center;
+    font-size: 14px;
+}
+
+@media (max-width: 800px) {
+    .signin-main {
+        min-height: auto;
+    }
+
+    .signin-layout {
+        min-height: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .signin-card {
+        max-width: none;
+    }
+
+    .signin-arena-image {
+        height: 340px;
+    }
+}
+
+@media (max-width: 520px) {
+    .signin-layout {
+        padding: 36px 20px;
+    }
+
+    .signin-card {
+        padding: 24px 20px;
+    }
+
+    .signin-arena-image {
+        height: 220px;
+    }
+}

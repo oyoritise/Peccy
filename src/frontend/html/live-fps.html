@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live FPS | NeSL</title>
+    <link rel="stylesheet" href="css/general.css">
+    <link rel="stylesheet" href="css/live-fps.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="live-fps.html" aria-current="page">Live FPS</a></li>
+                <li><a href="football.html">Football</a></li>
+                <li><a href="homepage.html#train">Train</a></li>
+                <li><a href="homepage.html#shop">Shop</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <a class="log-in-button" href="signin.html">Log In</a>
+            <a class="sign-up-button" href="signin.html#create-account">Sign Up</a>
+        </div>
+    </header>
+
+    <main class="fps-main">
+        <section class="fps-hero">
+            <div class="fps-hero-copy">
+                <p class="fps-eyebrow">LIVE NOW</p>
+                <h1>FPS Match Centre</h1>
+                <p>Follow every round with live stats, AI commentary and replays you can jump to in one tap.</p>
+                <div class="fps-hero-actions">
+                    <a href="#replays">Instant replays</a>
+                    <a href="#players">Follow a player</a>
+                </div>
+            </div>
+            <div class="aim-visual" role="img" aria-label="Aim target illustration">
+                <span class="aim-crosshair"></span>
+            </div>
+        </section>
+
+        <section class="fps-live-dashboard" aria-label="Live match statistics and commentary">
+            <article class="fps-match-card">
+                <div class="fps-card-meta"><span>Grand Final · Map 3 of 3</span><span>Round 25</span></div>
+                <div class="fps-score-row">
+                    <span>Vanta Five</span>
+                    <strong>13 : 11</strong>
+                    <span>Northgate</span>
+                </div>
+                <div class="fps-stat">
+                    <div><span>Opening duels</span><span>58% / 42%</span></div>
+                    <span class="fps-stat-track"><span style="width: 58%;"></span></span>
+                </div>
+                <div class="fps-stat">
+                    <div><span>Site control</span><span>40% / 60%</span></div>
+                    <span class="fps-stat-track"><span style="width: 40%;"></span></span>
+                </div>
+                <p class="fps-sample-note">Sample data for design purposes</p>
+            </article>
+            <article class="fps-commentary-card">
+                <h2>AI commentary</h2>
+                <p><strong>R25</strong> · Vanta force a fast B take with three utility pieces.</p>
+                <p><strong>R24</strong> · Northgate's anchor holds off a 3-man push alone.</p>
+                <p><strong>R23</strong> · Eco round pays off with a stolen site.</p>
+            </article>
+        </section>
+
+        <section class="fps-players-section" id="players" aria-labelledby="players-title">
+            <div class="fps-section-inner">
+                <h2 id="players-title">Players to watch</h2>
+                <div class="fps-player-grid">
+                    <article class="fps-player-card">
+                        <img class="fps-player-photo" src="photos/esports%20player%201.webp" alt="Player portrait for Kestrel">
+                        <h3>Kestrel</h3>
+                        <p>Vanta Five · Entry</p>
+                        <button type="button" aria-pressed="false">Follow</button>
+                    </article>
+                    <article class="fps-player-card">
+                        <img class="fps-player-photo fps-player-photo--ruin" src="photos/esports%20player%202.jpg" alt="Player portrait for Ruin">
+                        <h3>Ruin</h3>
+                        <p>Northgate · Anchor</p>
+                        <button class="is-following" type="button" aria-pressed="true">Following</button>
+                    </article>
+                    <article class="fps-player-card">
+                        <img class="fps-player-photo" src="photos/esports%20player%203.jpg" alt="Player portrait for Halo9">
+                        <h3>Halo9</h3>
+                        <p>Vanta Five · Lurker</p>
+                        <button type="button" aria-pressed="false">Follow</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="fps-replays-section" id="replays" aria-labelledby="replays-title">
+            <div class="fps-section-inner">
+                <h2 id="replays-title">Replays and highlights</h2>
+                <div class="fps-replay-grid">
+                    <article><div>Highlight thumbnail</div><h3>Round 24 clutch</h3></article>
+                    <article><div>Highlight thumbnail</div><h3>Best of the opening duels</h3></article>
+                    <article><div>Highlight thumbnail</div><h3>Eco round steal</h3></article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer-content">
+            <p>NeSL · National eSports League, in collaboration with Google</p>
+            <nav aria-label="Footer navigation">
+                <a href="#privacy">Privacy</a><span aria-hidden="true">·</span>
+                <a href="#terms">Terms</a><span aria-hidden="true">·</span>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </footer>
+    <script>
+        document.querySelectorAll(".fps-player-card button").forEach((button) => {
+            button.addEventListener("click", () => {
+                const isFollowing = button.classList.toggle("is-following");
+                button.textContent = isFollowing ? "Following" : "Follow";
+                button.setAttribute("aria-pressed", String(isFollowing));
+            });
+        });
+    </script>
+</body>
+</html>
