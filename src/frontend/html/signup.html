@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up | NeSL</title>
+    <link rel="stylesheet" href="css/general.css">
+    <link rel="stylesheet" href="css/signup.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="live-fps.html">Live FPS</a></li>
+                <li><a href="football.html">Football</a></li>
+                <li><a href="homepage.html#train">Train</a></li>
+                <li><a href="homepage.html#shop">Shop</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <a class="log-in-button" href="signin.html">Log In</a>
+            <a class="sign-up-button" href="signup.html" aria-current="page">Sign Up</a>
+        </div>
+    </header>
+
+    <main class="signup-main">
+        <div class="signup-layout">
+            <section class="signup-welcome" aria-labelledby="welcome-title">
+                <p class="signup-eyebrow">NATIONAL ESPORTS LEAGUE</p>
+                <h1 id="welcome-title">Join the league</h1>
+                <img class="signup-arena-image" src="photos/arena%20photo.jpg" alt="Aerial view of a football stadium">
+                <p>Follow your favourite players and teams</p>
+                <p>Never miss live matches and new highlights</p>
+            </section>
+
+            <section class="signup-card" aria-labelledby="signup-title">
+                <h2 id="signup-title">Create account</h2>
+                <button class="google-signup-button" type="button">Continue with Google</button>
+                <p class="signup-divider">or use your email</p>
+                <form>
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" placeholder="Create a password" autocomplete="new-password" minlength="8" required>
+
+                    <label for="confirm-password">Confirm password</label>
+                    <input id="confirm-password" name="confirm-password" type="password" placeholder="Repeat your password" autocomplete="new-password" minlength="8" required>
+
+                    <label class="terms-option">
+                        <input type="checkbox" name="terms" required>
+                        <span>I agree to the Terms and Privacy Policy</span>
+                    </label>
+
+                    <button class="submit-signup-button" type="submit">Create account</button>
+                </form>
+                <p class="signin-prompt">Already have an account? <a href="signin.html">Sign in</a></p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer-content">
+            <p>NeSL · National eSports League, in collaboration with Google</p>
+            <nav aria-label="Footer navigation">
+                <a href="#privacy">Privacy</a><span aria-hidden="true">·</span>
+                <a href="#terms">Terms</a><span aria-hidden="true">·</span>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
