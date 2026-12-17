@@ -47,5 +47,5 @@ session_regenerate_id(true);
 $_SESSION['user_id'] = $userId;
 $_SESSION['username'] = $username;
 
-header('Location: /frontend/html/homepage.html');
+header('Location: ../frontend/html/homepage.html');
 exit;
