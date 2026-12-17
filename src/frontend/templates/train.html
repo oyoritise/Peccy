@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeSL - Train</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;500;600&display=swap">
+  <style>
+    /* ===== SHARED (identical to shop.html) ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0B0F0D;
+      color: #E8EDE9;
+      font-family: 'Inter', Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 60px;
+      border-bottom: 1px solid #1E3328;
+    }
+
+    .nav-logo {
+      font-family: 'Space Grotesk', Arial, sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #00E89C;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #9CA89E;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #00E89C;
+    }
+
+    .nav-signin {
+      background: #00E89C;
+      color: #0B0F0D;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 24px;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .nav-signin:hover {
+      background: #00cc88;
+    }
+
+    .hero {
+      padding: 80px 60px 60px;
+    }
+
+    .eyebrow {
+      font-family: 'Space Grotesk', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #00E89C;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', Arial, sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #F5F7F5;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #9CA89E;
+      max-width: 500px;
+      line-height: 1.5;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', Arial, sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #F5F7F5;
+      padding: 0 60px;
+      margin-bottom: 32px;
+    }
+
+    .product-card {
+      background: #141E18;
+      border: 1px solid #1E3328;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .product-card:hover {
+      border-color: #00E89C;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-info h3 {
+      font-family: 'Space Grotesk', Arial, sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #F5F7F5;
+      margin-bottom: 4px;
+    }
+
+    .product-price {
+      font-size: 14px;
+      color: #9CA89E;
+      margin-bottom: 16px;
+    }
+
+    .btn-add {
+      display: inline-block;
+      padding: 10px 20px;
+      border: 1px solid #00E89C;
+      border-radius: 8px;
+      background: transparent;
+      color: #00E89C;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-add:hover {
+      background: #00E89C;
+      color: #0B0F0D;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 12px 28px;
+      background: #00E89C;
+      color: #0B0F0D;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      width: fit-content;
+    }
+
+    .btn-primary:hover {
+      background: #00cc88;
+    }
+
+    footer {
+      padding: 32px 60px;
+      border-top: 1px solid #1E3328;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-left {
+      font-size: 13px;
+      color: #5E6E62;
+    }
+
+    .footer-left span {
+      color: #00E89C;
+      font-weight: 600;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: #5E6E62;
+      text-decoration: none;
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: #E8EDE9;
+    }
+
+    /* ===== TRAIN PAGE ONLY ===== */
+    .hero-row {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .hero-text .btn-primary {
+      margin-top: 28px;
+    }
+
+    .hero-image {
+      flex: 1;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      background: #1A2A1F;
+      border: 1px solid #00E89C;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5E6E62;
+      font-size: 14px;
+    }
+
+    .hero-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .three-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding: 0 60px;
+      margin-bottom: 80px;
+    }
+
+    .two-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      padding: 0 60px;
+      margin-bottom: 80px;
+    }
+
+    .step-number {
+      font-family: 'Space Grotesk', Arial, sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #00E89C;
+      margin-bottom: 8px;
+    }
+
+    .product-info p {
+      font-size: 14px;
+      color: #9CA89E;
+      line-height: 1.5;
+    }
+
+    .product-info .product-price {
+      font-family: 'Space Grotesk', Arial, sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #F5F7F5;
+    }
+
+    .chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 140px;
+      margin: 20px 0 16px;
+    }
+
+    .bar {
+      flex: 1;
+      background: #1E9E6A;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .bar.high {
+      background: #00E89C;
+    }
+
+    .chart-note {
+      font-size: 12px;
+      color: #5E6E62;
+    }
+
+    .focus-list {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .focus-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid #1E3328;
+      font-size: 15px;
+      color: #BDC7BF;
+    }
+
+    .focus-list li:last-child {
+      border-bottom: none;
+    }
+
+    .product-card.featured {
+      background: linear-gradient(135deg, #0A2E1E 0%, #141E18 100%);
+      border-color: #00E89C;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">NeSL</div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Live FPS</a></li>
+      <li><a href="#">Football</a></li>
+      <li><a href="#" class="active">Train</a></li>
+      <li><a href="shop.html">Shop</a></li>
+    </ul>
+    <a class="nav-signin" href="signIn.html">Sign in</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-row">
+      <div class="hero-text">
+        <p class="eyebrow">For players and teams</p>
+        <h1>AI training insights</h1>
+        <p>Upload past matches and get plain-language reviews with strategy suggestions and drills to fix what cost you rounds.</p>
+        <button class="btn-primary">View plans</button>
+      </div>
+      <div class="hero-image">
+        <img src="../../../images/FazeCLAan.jpg" alt="FaZe Clan Counter-Strike team">
+      </div>
+    </div>
+  </section>
+
+  <h2 class="section-title">How it works</h2>
+  <div class="three-grid">
+    <div class="product-card">
+      <div class="product-info">
+        <div class="step-number">1</div>
+        <h3>Upload your matches</h3>
+        <p>Connect game data or add recordings.</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-info">
+        <div class="step-number">2</div>
+        <h3>AI reviews your play</h3>
+        <p>See where rounds were won and lost.</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-info">
+        <div class="step-number">3</div>
+        <h3>Train what matters</h3>
+        <p>Follow drills matched to your weak spots.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Your latest insights</h2>
+  <div class="two-grid">
+    <div class="product-card">
+      <div class="product-info">
+        <h3>Aim consistency, last 6 matches</h3>
+        <div class="chart">
+          <div class="bar" style="height: 40%;"></div>
+          <div class="bar" style="height: 50%;"></div>
+          <div class="bar" style="height: 42%;"></div>
+          <div class="bar high" style="height: 68%;"></div>
+          <div class="bar high" style="height: 80%;"></div>
+          <div class="bar high" style="height: 95%;"></div>
+        </div>
+        <p class="chart-note">Example data for design purposes</p>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-info">
+        <h3>Suggested focus</h3>
+        <ul class="focus-list">
+          <li>Hold angles longer on defence</li>
+          <li>Use utility before first contact</li>
+          <li>Review eco-round positioning</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Plans</h2>
+  <div class="two-grid">
+    <div class="product-card">
+      <div class="product-info">
+        <h3>Player</h3>
+        <p>Personal reviews and drills.</p>
+        <p class="product-price" style="margin-top: 16px;">[PRICE]</p>
+        <button class="btn-add">Choose Player</button>
+      </div>
+    </div>
+    <div class="product-card featured">
+      <div class="product-info">
+        <h3>Team and coach</h3>
+        <p>Shared dashboards for squads and analysts.</p>
+        <p class="product-price" style="margin-top: 16px;">[PRICE]</p>
+        <button class="btn-primary">Choose Team</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-left"><span>NeSL</span> &middot; National eSports League, in collaboration with Google</div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>
