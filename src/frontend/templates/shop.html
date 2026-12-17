@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NeSL - Shop</title>
+  <link rel="stylesheet" href="../static/chatbot.css">
+  <script src="../static/chatbot.js" defer></script>
   <style>
     * {
       margin: 0;
@@ -481,5 +483,10 @@
     </div>
   </footer>
 
+  <peccy-chatbot
+    api-url="http://localhost:3000/api/chat"
+    title="NeSL Assistant"
+    welcome="Hi! How can I help you today?">
+  </peccy-chatbot>
 </body>
 </html>

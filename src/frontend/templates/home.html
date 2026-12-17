@@ -1,12 +1,21 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
   <head>
-    <meta charset="UTF-8"
-    <title></title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeSL</title>
     <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="../static/chatbot.css">
+    <script src="../static/chatbot.js" defer></script>
   </head>
   <body>
     <header></header>
     <main></main>
     <footer></footer>
+    <peccy-chatbot
+      api-url="http://localhost:3000/api/chat"
+      title="NeSL Assistant"
+      welcome="Hi! How can I help you today?">
+    </peccy-chatbot>
   </body>
 </html>
