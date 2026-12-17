@@ -66,6 +66,7 @@
       font-weight: 600;
       cursor: pointer;
       transition: background 0.2s;
+      text-decoration: none;
     }
 
     .nav-signin:hover {
@@ -315,13 +316,13 @@
   <nav>
     <div class="nav-logo">NeSL</div>
     <ul class="nav-links">
-      <li><a href="#">Home</a></li>
-      <li><a href="#">Live FPS</a></li>
-      <li><a href="#">Football</a></li>
+      <li><a href="../html/homepage.html">Home</a></li>
+      <li><a href="../html/live-fps.html">Live FPS</a></li>
+      <li><a href="../html/football.html">Football</a></li>
       <li><a href="train.html">Train</a></li>
       <li><a href="shop.html">Shop</a></li>
     </ul>
-    <button class="nav-signin">Sign in</button>
+    <a class="nav-signin" href="signIn.html" aria-current="page">Sign in</a>
   </nav>
 
   <section class="signin-section">
@@ -366,7 +367,7 @@
         <button class="btn-primary btn-submit" type="submit">Sign in</button>
       </form>
 
-      <p class="create-account">New to NeSL? <a href="#">Create an account</a></p>
+      <p class="create-account">New to NeSL? <a href="../html/signup.html">Create an account</a></p>
     </div>
 
   </section>
