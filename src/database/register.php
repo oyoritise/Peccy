@@ -52,3 +52,6 @@ if (!$stmt->execute()) {
     http_response_code(500);
     exit('Could not create the account.');
 }
+
+header('Location: ../frontend/templates/signIn.html');
+exit;

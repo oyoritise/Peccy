@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign in | NeSL</title>
+    <script src="../static/auth.js" defer></script>
     <link rel="stylesheet" href="../static/chatbot.css">
     <script src="../static/chatbot.js" defer></script>
     <link rel="stylesheet" href="../html/css/general.css">
@@ -41,7 +42,7 @@
                 <h2 id="signin-title">Sign in</h2>
                 <button class="google-signup-button" type="button">Continue with Google</button>
                 <p class="signup-divider">or use your email</p>
-                <form method="POST" action="../../database/login.php">
+                <form method="POST" action="../../database/login.php" data-php-endpoint="/database/login.php">
                     <label for="email">Email</label>
                     <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
 

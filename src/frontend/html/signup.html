@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign up | NeSL</title>
+    <script src="../static/auth.js" defer></script>
     <link rel="stylesheet" href="css/general.css">
     <link rel="stylesheet" href="css/signup.css">
 </head>
@@ -38,7 +39,7 @@
                 <h2 id="signup-title">Create account</h2>
                 <button class="google-signup-button" type="button">Continue with Google</button>
                 <p class="signup-divider">or use your email</p>
-                <form method="post" action="../../database/register.php">
+                <form method="post" action="../../database/register.php" data-php-endpoint="/database/register.php">
                     <label for="username">Name</label>
                     <input id="username" name="username" type="text" placeholder="Your name" autocomplete="name" required>
 
