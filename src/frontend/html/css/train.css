@@ -1,0 +1,230 @@
+.train-page {
+    background: #000000;
+    color: #ffffff;
+}
+
+.train-page .hero {
+    min-height: clamp(680px, 90vh, 1000px);
+    padding: 48px clamp(24px, 5vw, 64px);
+    box-sizing: border-box;
+    display: grid;
+    align-items: center;
+    background: linear-gradient(to bottom, #286448, #07150F);
+}
+
+.train-page .hero-row {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+    align-items: center;
+    gap: 48px;
+}
+
+.train-page .hero-text {
+    max-width: 700px;
+}
+
+.train-page .eyebrow {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 5px 12px;
+    border-radius: 30px;
+    background: #6BFFB8;
+    color: #000000;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.train-page .hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(2.5rem, 5vw, 7.5rem);
+    line-height: 1.05;
+}
+
+.train-page .hero-text > p:not(.eyebrow) {
+    max-width: 600px;
+    margin: 0;
+    font-size: clamp(1.125rem, 2vw, 1.875rem);
+    line-height: 1.5;
+}
+
+.train-page .hero-text .btn-primary {
+    margin-top: 28px;
+}
+
+.train-page .hero-image {
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 2px solid #6BFFB8;
+    border-radius: 14px;
+    background: #000000;
+}
+
+.train-page .hero-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.train-page .section-title {
+    margin: 0;
+    padding: 48px clamp(24px, 5vw, 64px) 24px;
+    color: #ffffff;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.train-page .three-grid,
+.train-page .two-grid {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0 clamp(24px, 5vw, 64px) 48px;
+}
+
+.train-page .three-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.train-page .two-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.train-page .product-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #454545;
+    border-radius: 14px;
+    background: #303030;
+}
+
+.train-page .product-card.featured {
+    border-color: #6BFFB8;
+    background: linear-gradient(135deg, #286448, #303030);
+}
+
+.train-page .product-info {
+    padding: 28px;
+}
+
+.train-page .product-info h3 {
+    margin: 0 0 12px;
+    color: #ffffff;
+    font-size: 24px;
+}
+
+.train-page .product-info p {
+    margin: 0 0 12px;
+    color: #c3c3c3;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.train-page .step-number {
+    margin-bottom: 8px;
+    color: #5EFDE2;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.train-page .product-info .product-price {
+    color: #5EFDE2;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.train-page .btn-add,
+.train-page .btn-primary {
+    padding: 12px 24px;
+    border: 1px solid #6BFFB8;
+    border-radius: 50px;
+    background: #6BFFB8;
+    color: #000000;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.train-page .btn-add:hover,
+.train-page .btn-primary:hover {
+    border-color: #5EFDE2;
+    background: #5EFDE2;
+}
+
+.train-page .chart {
+    height: 140px;
+    margin: 20px 0 16px;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.train-page .bar {
+    flex: 1;
+    border-radius: 4px 4px 0 0;
+    background: #287A5A;
+}
+
+.train-page .bar.high {
+    background: #6BFFB8;
+}
+
+.train-page .product-info .chart-note {
+    color: #c3c3c3;
+    font-size: 14px;
+}
+
+.train-page .focus-list {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.train-page .focus-list li {
+    padding: 14px 0;
+    border-bottom: 1px solid #454545;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.train-page .focus-list li:last-child {
+    border-bottom: 0;
+}
+
+.train-page .site-header li a[aria-current="page"] {
+    color: #7CFEF0;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 10px;
+}
+
+@media (max-width: 800px) {
+    .train-page .hero {
+        min-height: 0;
+    }
+
+    .train-page .hero-row {
+        grid-template-columns: 1fr;
+    }
+
+    .train-page .hero-image {
+        max-width: 540px;
+        justify-self: center;
+    }
+}
+
+@media (max-width: 620px) {
+    .train-page .three-grid,
+    .train-page .two-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .train-page .product-info {
+        padding: 24px;
+    }
+}
